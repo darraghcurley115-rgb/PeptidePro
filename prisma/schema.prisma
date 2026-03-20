@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Cycle {
+  id          String          @id @default(cuid())
+  name        String
+  startDate   DateTime
+  endDate     DateTime
+  active      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  doses       ScheduledDose[]
+  logEntries  DoseLog[]
+}
+
+model ScheduledDose {
+  id         String  @id @default(cuid())
+  compound   String
+  dose       Float
+  unit       String
+  timeOfDay  String
+  days       String  // JSON-encoded int array e.g. "[0,1,2,3,4]"
+  cycle      Cycle   @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  cycleId    String
+}
+
+model DoseLog {
+  id         String   @id @default(cuid())
+  compound   String
+  dose       Float
+  unit       String
+  timeOfDay  String
+  date       String   // YYYY-MM-DD
+  loggedAt   DateTime @default(now())
+  completed  Boolean  @default(true)
+  notes      String?
+  cycle      Cycle?   @relation(fields: [cycleId], references: [id])
+  cycleId    String?
+}
+
+model DailyCheck {
+  id    String  @id @default(cuid())
+  date  String  @unique  // YYYY-MM-DD
+  mood  String?
+  notes String?
+}

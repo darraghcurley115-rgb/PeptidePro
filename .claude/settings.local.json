@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(command -v npm)",
+      "Bash(echo $PATH)",
+      "Bash(echo \"shell: $SHELL\")",
+      "Bash(source ~/.zshrc)",
+      "Bash(source ~/.zprofile)",
+      "Bash(source ~/.profile)",
+      "Bash(curl -fsSL https://fnm.vercel.app/install)",
+      "Bash(bash)",
+      "Bash(curl -fsSL https://nodejs.org/dist/v20.11.1/node-v20.11.1-darwin-arm64.tar.gz -o /tmp/node.tar.gz)",
+      "Bash(mkdir -p ~/.local/node)",
+      "Bash(tar -xzf /tmp/node.tar.gz -C ~/.local/node --strip-components=1)",
+      "Bash(export PATH=\"$HOME/.local/node/bin:$PATH\")",
+      "Bash(npm --version)",
+      "Bash(npm install:*)",
+      "Bash(export PATH=\"$HOME/.local/node/bin:/usr/bin:/bin:$PATH\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(grep -l \"@/store\\\\|@/lib\" \"/Users/darraghcurley/Peptide App/src/components/\"*.tsx)",
+      "Bash(\"/Users/darraghcurley/Peptide App/src/pages/Cycle.tsx\")",
+      "Bash(export PATH=\"$HOME/.local/node/bin:/usr/bin:/bin:$PATH\" cd \"/Users/darraghcurley/Peptide App\" npm install)",
+      "Bash(export PATH=\"$HOME/.local/node/bin:/usr/bin:/bin:$PATH\" cd \"/Users/darraghcurley/Peptide App\" npx prisma db push)",
+      "Bash(export PATH=\"/usr/bin:/bin:$PATH\")",
+      "Bash(lsof -ti:3001)",
+      "Bash(xargs kill:*)",
+      "Bash(kill -9 4098)"
+    ]
+  }
+}
