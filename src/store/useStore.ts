@@ -97,7 +97,7 @@ interface AppState {
 export const useStore = create<AppState>()(
   persist(
     (set, get) => ({
-      isLoaded: false,
+      isLoaded: true,
       cycles: [],
       doseLog: [],
       completedMap: {},
